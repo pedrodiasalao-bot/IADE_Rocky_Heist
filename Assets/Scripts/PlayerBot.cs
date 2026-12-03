@@ -20,6 +20,7 @@ public class PlayerBot : MonoBehaviour
     // NOTE: I timed this to each frame of the ANIM_Jump animation
     public bool isJumping = false;
     public bool isLeaning = false;
+    public bool isInQTE = false;
     
     private bool _nextIsD = false; // So the player can't continuously press one key and has to alternate.
     private float _nextStepTime = 0f;
@@ -49,7 +50,7 @@ public class PlayerBot : MonoBehaviour
     {
         //Debug.Log(interact);
         if (interact.hiding) return; // if hiding can't move
-        if (isJumping) return; // Does not allow the character to move if the player is jumping.
+        if (isJumping || isInQTE) return; // Does not allow the character to move if the player is jumping.
         if (isLeaning)
         {
             if (direction < 0 && Input.GetKeyDown(KeyCode.LeftArrow))
@@ -82,13 +83,24 @@ public class PlayerBot : MonoBehaviour
             TakeStep();
             _animator.SetTrigger("LeftStep");
             _nextIsD = true; // Prepares D as the next key to be pressed.
+        }else if (Input.GetKeyDown(KeyCode.A) && _nextIsD)
+        {
+            StartCoroutine(QTERoutine());
+            return;
         }
+        
         else if (Input.GetKeyDown(KeyCode.D) && _nextIsD)
         {
             TakeStep();
             _animator.SetTrigger("RightStep");
             _nextIsD = false; // Prepares D as the next key to be pressed.
         }
+        else if (Input.GetKeyDown(KeyCode.D) &&!_nextIsD)
+        {
+            StartCoroutine(QTERoutine());
+            return;
+        }
+        
         else if (Input.GetKeyDown(KeyCode.W) && Time.time >= _nextJumpTime)
         {
             StartCoroutine(JumpRoutine()); // Player is forced to wait for this to end in order to move
@@ -174,9 +186,12 @@ public class PlayerBot : MonoBehaviour
 
 private IEnumerator QTERoutine()
 {
+    isInQTE = true;
     KeyCode[] movementKeys = { KeyCode.W, KeyCode.S, KeyCode.A, KeyCode.D }; // The different options for the QTE
     if (_animator != null) _animator.Play("ANIM_Lean");
 
+    yield return null;
+    
     for (int i = 0; i < 4; i++) // The 4 QTE key segment order
     {
         KeyCode requiredKey = movementKeys[Random.Range(0, movementKeys.Length)]; // Randomize the sequence of the arrow keys required
@@ -213,6 +228,7 @@ private IEnumerator QTERoutine()
             
             if (_animator != null) _animator.Play("ANIM_Idle"); // Redundant but just in case stuff breaks
             qtePrompt = ""; // Resets the text
+            isInQTE = false;
             yield break; // Stops the QTE entirely
         }
 
@@ -220,6 +236,8 @@ private IEnumerator QTERoutine()
     }
     if (_animator != null) _animator.Play("ANIM_Idle");
     qtePrompt = ""; // Resets the text
+    isInQTE = false;
+    yield break;
 }
 
 void OnGUI() // PROTOTYPE ONLY (just so the player can see the text on screen for now)
