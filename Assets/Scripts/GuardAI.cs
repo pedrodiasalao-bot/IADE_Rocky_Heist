@@ -33,7 +33,7 @@ public class GuardAI : MonoBehaviour
         A = new Vector2(-path, transform.position.y);
         B = new Vector2(path, transform.position.y);
 
-        Debug.Log(PlayerBot.position);
+        //Debug.Log(PlayerBot.position);
 
 
         WanderTarget(A);

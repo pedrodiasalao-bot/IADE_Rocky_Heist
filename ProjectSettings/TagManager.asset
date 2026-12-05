@@ -12,6 +12,7 @@ TagManager:
   - QTE
   - guardlight
   - guard
+  - Obstacles
   layers:
   - Default
   - TransparentFX
@@ -54,6 +55,9 @@ TagManager:
     locked: 0
   - name: Background
     uniqueID: 2154149651
+    locked: 0
+  - name: Obstacles
+    uniqueID: 1666416271
     locked: 0
   - name: Objects
     uniqueID: 1112398259

@@ -1,5 +1,6 @@
-using UnityEngine;
 using System.Collections;
+using UnityEngine;
+using UnityEngine.Tilemaps;
 
 public class PlayerBot : MonoBehaviour
 {
@@ -33,6 +34,42 @@ public class PlayerBot : MonoBehaviour
 
     //Check if player is hiding
     public InteractObj interact;
+
+
+
+    //temporary
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+
+        Debug.Log("-----");
+        Debug.Log(other);
+
+        if (other.CompareTag("Obstacles"))
+        {
+            Debug.Log("Trip!!!");
+        }
+
+        TilemapCollider2D tilemapCollider = other.GetComponent<TilemapCollider2D>();
+
+        if (tilemapCollider == null)
+            return;
+
+        Tilemap tilemap = tilemapCollider.GetComponent<Tilemap>();
+
+        Vector3Int cellPosition = tilemap.WorldToCell(transform.position);
+
+        TileBase tile = tilemap.GetTile(cellPosition);
+
+        
+
+
+        if (tile != null)
+        {
+            Debug.Log("Player touched tile: " + tile.name);
+        }
+    }
+
+
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -249,4 +286,7 @@ void OnGUI() // PROTOTYPE ONLY (just so the player can see the text on screen fo
     }
 }
 }
+
+
+
 

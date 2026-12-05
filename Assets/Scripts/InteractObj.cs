@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Tilemaps;
 
 public class InteractObj : MonoBehaviour
 {
@@ -47,6 +48,7 @@ public class InteractObj : MonoBehaviour
     public void OnTriggerEnter2D(Collider2D other) //checks the collision is happening
     {
         //Debug.Log("-----------HELLO-----------");
+        //Debug.Log("----------> " + other);
         if (other.CompareTag("Objects"))
         {
             //Debug.Log("Lever Collider");
@@ -59,7 +61,7 @@ public class InteractObj : MonoBehaviour
             triggerHide = true;
         }
 
-        
+
     }
 
     public void OnTriggerExit2D(Collider2D other) //checks the collision stopped happening
@@ -79,7 +81,7 @@ public class InteractObj : MonoBehaviour
     private void Update()
     {
 
-        Debug.Log(PlayerHitBox.GetComponent<Collider2D>().enabled);
+        //Debug.Log(PlayerHitBox.GetComponent<Collider2D>().enabled);
 
         //when collision is happening and click the mouse this will happen
         if (triggerLever && Input.GetMouseButtonDown(0))
