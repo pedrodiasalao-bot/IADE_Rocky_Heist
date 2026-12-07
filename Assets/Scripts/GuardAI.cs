@@ -30,8 +30,8 @@ public class GuardAI : MonoBehaviour
     void Start()
     {
         //Set the points
-        A = new Vector2(-path, transform.position.y);
-        B = new Vector2(path, transform.position.y);
+        A = new Vector2(transform.position.x - path, transform.position.y);
+        B = new Vector2(transform.position.x + path, transform.position.y);
 
         //Debug.Log(PlayerBot.position);
 
@@ -44,7 +44,7 @@ public class GuardAI : MonoBehaviour
         sus = transform.GetChild(0).GetComponent<Suspicion>().suspicionMeter;
         chase = transform.GetChild(0).GetComponent<Suspicion>().chase;
 
-
+        Debug.Log(gameObject.name + " - " + sus);
 
 
         if (chase == false)

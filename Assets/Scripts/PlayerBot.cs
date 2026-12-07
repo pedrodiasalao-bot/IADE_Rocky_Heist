@@ -41,8 +41,8 @@ public class PlayerBot : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D other)
     {
 
-        Debug.Log("-----");
-        Debug.Log(other);
+        //Debug.Log("-----");
+        //Debug.Log(other);
 
         if (other.CompareTag("Obstacles"))
         {
