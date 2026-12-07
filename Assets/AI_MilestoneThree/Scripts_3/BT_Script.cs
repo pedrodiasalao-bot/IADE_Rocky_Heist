@@ -168,9 +168,7 @@ public class BT_Script : MonoBehaviour
     {
         SetBehavior("PATROL");
 
-        Vector2 target = movingRight
-            ? rightPosition
-            : leftPosition;
+        Vector2 target = movingRight ? rightPosition : leftPosition;
 
         if (Vector2.Distance(transform.position, target) < 0.1f)
         {
@@ -212,7 +210,7 @@ public class BT_Script : MonoBehaviour
         {
             currentBehavior = behavior;
 
-            Debug.Log("Enemy behavior: " + behavior);
+            //Debug.Log("Enemy behavior: " + behavior);
         }
     }
 
