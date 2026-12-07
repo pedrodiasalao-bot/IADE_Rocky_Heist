@@ -40,7 +40,6 @@ public class FSM_Script : MonoBehaviour
     {
         // Check for state transitions
         CheckTransitions();
-        Debug.Log(movingRight);
 
         // Execute current state
         switch (currentState)
@@ -107,8 +106,8 @@ public class FSM_Script : MonoBehaviour
         if (currentState == newState)
             return;
 
-        Debug.Log("State Changed: " + currentState +
-                  " -> " + newState);
+        //Debug.Log("State Changed: " + currentState +
+        //          " -> " + newState);
 
         currentState = newState;
     }
