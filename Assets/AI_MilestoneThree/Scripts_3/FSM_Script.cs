@@ -24,9 +24,20 @@ public class FSM_Script : MonoBehaviour
     public float patrolSpeed = 2f;
     public float chaseSpeed = 4f;
     public float chaseRange = 5f;
+    
+    public float hitRange = 1.5f;
+    public float slowingRadius = 2f;
+    public float lookAhead = 1.2f;
+    public LayerMask obstacleLayer;
+    public Transform[] waypoints;
+    public string decisionText = "FSM: Patrol";
+
+    private int wpIndex = 0;
+    private State prevState;
 
     private Rigidbody2D rb;
     private bool movingRight = true;
+    
 
     void Start()
     {
@@ -110,6 +121,54 @@ public class FSM_Script : MonoBehaviour
         //          " -> " + newState);
 
         currentState = newState;
+    }
+    void LateUpdate()
+    {
+        if (player == null) return;
+        float dist = Vector2.Distance(transform.position, player.position);
+
+        // Transition to/from Hit state
+        if (currentState == State.Chase && dist <= hitRange)
+            currentState = State.Hit;
+        else if (currentState == State.Hit && dist > hitRange)
+            currentState = State.Chase;
+
+        if (currentState != prevState)
+        {
+            Debug.Log("FSM State: " + currentState);
+            prevState = currentState;
+        }
+
+        // State actions + Steering
+        if (currentState == State.Patrol && waypoints.Length > 0)
+        {
+            Vector2 target = waypoints[wpIndex].position;
+            float d = Vector2.Distance(transform.position, target);
+            if (d < 0.2f) wpIndex = (wpIndex + 1) % waypoints.Length;
+
+            float speedScale = Mathf.Clamp01(d / slowingRadius); // Arrival
+            float dir = Mathf.Sign(target.x - transform.position.x);
+            rb.linearVelocity = new Vector2(dir * patrolSpeed * Mathf.Max(speedScale, 0.3f), rb.linearVelocity.y);
+            AvoidObstacle(dir);
+        }
+        else if (currentState == State.Chase)
+        {
+            AvoidObstacle(Mathf.Sign(player.position.x - transform.position.x));
+        }
+        else if (currentState == State.Hit)
+        {
+            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+           
+        }
+
+        decisionText = "FSM: " + currentState;
+    }
+
+    void AvoidObstacle(float dir)
+    {
+        RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.right * dir, lookAhead, obstacleLayer);
+        if (hit.collider != null && Mathf.Abs(rb.linearVelocity.y) < 0.05f)
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, 6f);
     }
 }
 
