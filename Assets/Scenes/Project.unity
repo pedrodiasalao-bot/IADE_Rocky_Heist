@@ -3059,6 +3059,10 @@ PrefabInstance:
       propertyPath: jumpCooldown
       value: 4
       objectReference: {fileID: 0}
+    - target: {fileID: 8458504012998200376, guid: 96eb3e21248f4ce4f84485d07cd942b7, type: 3}
+      propertyPath: jumpDistance
+      value: 5.5
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 2452953435167351966, guid: 96eb3e21248f4ce4f84485d07cd942b7, type: 3}
     m_RemovedGameObjects: []
