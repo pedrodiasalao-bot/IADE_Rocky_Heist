@@ -108,15 +108,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 29dd718006c0f814a8bc88abd4fccb00, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  PlayerBot: {fileID: 0}
-  sus: 0
-  chase: 0
-  invisible: 0
-  speedReg: 3
-  speedHigh: 6
-  speedChase: 4
-  dist: 0.2
-  path: 10
+  Player: {fileID: 0}
 --- !u!61 &5553215265580859506
 BoxCollider2D:
   m_ObjectHideFlags: 0

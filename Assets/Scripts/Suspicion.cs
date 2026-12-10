@@ -2,7 +2,8 @@ using UnityEngine;
 
 public class Suspicion : MonoBehaviour
 {
-    public double suspicionMeter = 0;
+    [SerializeField] private SuspicionData suspicionData;
+
     public bool chase = false;
 
     public InteractObj interact;
@@ -23,8 +24,9 @@ public class Suspicion : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
+            Debug.Log("Hello");
             if (interact.hiding) return;
-            suspicionMeter = suspicionMeter + 0.1;
+            suspicionData.RiseSuspicion();
         }
     }
 

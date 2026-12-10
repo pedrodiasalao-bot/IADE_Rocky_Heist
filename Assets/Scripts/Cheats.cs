@@ -5,9 +5,11 @@ public class Cheats : MonoBehaviour
     private bool collidersOn = false;
     private bool darknessOn = true;
     private bool invisibleOn = true;
+    public bool ghostOn = false;
 
     private GameObject[] colliders;
     private GameObject darkness;
+    private GameObject lightCollider;
 
     //SpriteRenderer spriteRenderer;
 
@@ -15,6 +17,9 @@ public class Cheats : MonoBehaviour
     {
         colliders = GameObject.FindGameObjectsWithTag("collider"); //find all colliders
         darkness = GameObject.FindGameObjectWithTag("Darkness"); //find the darkness
+        lightCollider = GameObject.FindGameObjectWithTag("guardlight"); //find the darkness
+
+        //interactFix.GetComponent<Collider2D>().enabled = false;
     }
 
     void Update()
@@ -30,7 +35,11 @@ public class Cheats : MonoBehaviour
         }
         else if (Input.GetKeyDown(KeyCode.O))
         {
-            Invisible();
+            InvisibleSwitch();
+        }
+        else if (Input.GetKeyDown(KeyCode.K))
+        {
+            Ghost();
         }
     }
 
@@ -74,7 +83,7 @@ public class Cheats : MonoBehaviour
         }
     }
 
-    void Invisible()
+    void InvisibleSwitch()
     {
         if (invisibleOn)
         {
@@ -87,5 +96,9 @@ public class Cheats : MonoBehaviour
             //it is off so turn it on
             
         }
+    }
+    void Ghost()
+    {
+        ghostOn = !ghostOn;
     }
 }
