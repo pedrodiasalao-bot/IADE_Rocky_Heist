@@ -16,15 +16,15 @@ public class CameraFollow : MonoBehaviour
     private PlayerBot _playerBot; // So I can reference playerbot.cs here
     private Ghost _ghost;
 
-    public Cheats cheatScript;
+    //public Cheats cheatScript;
+
+    [SerializeField] private CheatData cheatData;
 
     private float startingY;
     private float startingZ;
 
     void Start()
     {
-        cheatScript = cheatScript.GetComponent<Cheats>();
-        Debug.Log(cheatScript);
         _ghost = ghost.GetComponent<Ghost>();
 
         startingY = transform.position.y;
@@ -36,21 +36,18 @@ public class CameraFollow : MonoBehaviour
             
         }
     }
-    
-    //test
 
     // Update is called once per frame
     void Update()
     {
-        if (cheatScript.ghostOn)
+        if (cheatData.ghostOn)
         {
             FollowGhost();
         }
-        else if (!cheatScript.ghostOn)
+        else if (!cheatData.ghostOn)
         {
             FollowPlayer();
         }
-
     }
 
     void FollowPlayer()

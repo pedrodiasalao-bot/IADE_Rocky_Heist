@@ -2,11 +2,26 @@ using UnityEngine;
 
 public class Suspicion : MonoBehaviour
 {
-    [SerializeField] private SuspicionData suspicionData;
+    //[SerializeField] private SuspicionData suspicionData;
+    private SuspicionData suspicionData;
 
     public bool chase = false;
 
     public InteractObj interact;
+
+    private void Awake()
+    {
+        suspicionData = Instantiate(suspicionData);
+    }
+    private void Start()
+    {
+        suspicionData.ResetSuspision();
+    }
+    
+    void Update()
+    {
+        Debug.Log(gameObject.name + " - Suspicion - " + suspicionData.suspicionMeter);
+    }
 
     public void OnTriggerEnter2D(Collider2D other) //checks the collision is happened
     {
@@ -24,7 +39,6 @@ public class Suspicion : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            Debug.Log("Hello");
             if (interact.hiding) return;
             suspicionData.RiseSuspicion();
         }
@@ -38,10 +52,5 @@ public class Suspicion : MonoBehaviour
             Debug.Log("Lost you!");
             chase = false;
         }
-    }
-
-    void Update()
-    {
-        //Debug.Log(suspicionMeter);
     }
 }

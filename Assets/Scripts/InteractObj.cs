@@ -1,14 +1,16 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.Tilemaps;
+using UnityEngine.UIElements;
+
 
 public class InteractObj : MonoBehaviour
 {
-    //[SerializeField] private PlayerBot BodyScript; //gets the script PlayerBot
+    private GameObject Body;
+    private GameObject Arm;
+    private GameObject Light;
 
-    //public Transform MovoBody;
-    public Rigidbody2D Body;
+    private Vector3 hidingSpotPosition;
 
+    //public Rigidbody2D Body;
 
     public float bodyY;
 
@@ -19,46 +21,27 @@ public class InteractObj : MonoBehaviour
     //states
     public bool hiding = false;
 
-    //hide the goblin variables
-
-    SpriteRenderer PlayerSprite;
-    SpriteRenderer ArmSprite;
-
-    private GameObject PlayerHitBox;
-
     void Start()
     {
-        //get the rigidbody of PlayerBot
-        Body = transform.parent.parent.parent.parent.GetComponent<Rigidbody2D>();
+        Body = GameObject.FindGameObjectWithTag("Player");
+        Arm = GameObject.FindGameObjectWithTag("Arm");
+        Light = GameObject.FindGameObjectWithTag("PlayerLight");
 
-        //get the layer of playerBot
-        PlayerSprite = transform.parent.parent.parent.parent.GetComponent<SpriteRenderer>();
-        //get the layer of Arm
-        ArmSprite = transform.parent.parent.parent.GetComponent<SpriteRenderer>();
-
-        //Get the og y to place the player back on it
-        bodyY = transform.parent.parent.parent.parent.transform.position.y;
-
-        //get the player 
-        PlayerHitBox = GameObject.FindGameObjectWithTag("Player");
-
+        bodyY = Body.GetComponent<Rigidbody2D>().position.y; //get the starting y to reset when out of hiding
     }
 
 
     public void OnTriggerEnter2D(Collider2D other) //checks the collision is happening
     {
-        //Debug.Log("-----------HELLO-----------");
-        //Debug.Log("----------> " + other);
         if (other.CompareTag("Objects"))
         {
-            //Debug.Log("Lever Collider");
             triggerLever = true;
         }
 
         if (other.CompareTag("HidingSpots"))
         {
-            //Debug.Log("Hiding Spot Collider");
             triggerHide = true;
+            hidingSpotPosition = other.transform.position;
         }
 
 
@@ -74,15 +57,14 @@ public class InteractObj : MonoBehaviour
 
         if (other.CompareTag("HidingSpots"))
         {
+
             triggerHide = false;
+
         }
     }
 
     private void Update()
     {
-
-        //Debug.Log(PlayerHitBox.GetComponent<Collider2D>().enabled);
-
         //when collision is happening and click the mouse this will happen
         if (triggerLever && Input.GetMouseButtonDown(0))
         {
@@ -100,24 +82,26 @@ public class InteractObj : MonoBehaviour
         Debug.Log("Pull the lever, Krunk!");
     }
 
-    public void Hide(Rigidbody2D Body) //hides the body behind it
+    public void Hide(GameObject Body) //hides the body behind it
     {
 
         if (!hiding)
         {
             Debug.Log("HIDE!!!");
             hiding = true;
-            PlayerHitBox.GetComponent<Collider2D>().enabled = false;
-            PlayerSprite.sortingLayerName = "Hide";
-            ArmSprite.sortingLayerName = "Hide";
+            Body.GetComponent<Collider2D>().enabled = false;
+            Body.GetComponent<SpriteRenderer>().sortingLayerName = "Hide";
+            Arm.GetComponent<SpriteRenderer>().sortingLayerName = "Hide";
+            Light.GetComponent<SpriteMask>().enabled = false;
         }
         else
         {
+            Body.GetComponent<Rigidbody2D>().position = new Vector2(hidingSpotPosition.x, bodyY);
             hiding = false;
-            Body.position = new Vector2(0, bodyY);
-            PlayerHitBox.GetComponent<Collider2D>().enabled = true;
-            PlayerSprite.sortingLayerName = "Player";
-            ArmSprite.sortingLayerName = "Player";
+            Body.GetComponent<Collider2D>().enabled = true;
+            Body.GetComponent<SpriteRenderer>().sortingLayerName = "Player";
+            Arm.GetComponent<SpriteRenderer>().sortingLayerName = "Player";
+            Light.GetComponent<SpriteMask>().enabled = true;
         }
 
     }

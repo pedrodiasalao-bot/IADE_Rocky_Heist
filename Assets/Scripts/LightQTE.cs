@@ -10,7 +10,7 @@ public class LightQTE : MonoBehaviour
     private float time;
     private int lightRadious;
 
-    private int[] timers = { 5, 10, 15, 20, 25}; //reg
+    private int[] timers = {5, 10, 15, 20, 25}; //reg
     private int currentStage;
 
 
@@ -53,8 +53,6 @@ public class LightQTE : MonoBehaviour
         objFix = GameObject.FindGameObjectWithTag("Objects");
 
         bodyY = transform.parent.parent.parent.parent.transform.position.y;
-
-
     }
 
     void Update()
@@ -102,7 +100,7 @@ public class LightQTE : MonoBehaviour
         {
             LightGoingOut(4); //stage 5
         }
-        else if (time > timers[4]) // r=0
+        else if (time > timers[4])
         {
             LightGoingOut(5); //stage 6
         }

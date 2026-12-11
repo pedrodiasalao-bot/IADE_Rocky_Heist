@@ -40,10 +40,6 @@ public class PlayerBot : MonoBehaviour
     //temporary
     private void OnTriggerEnter2D(Collider2D other)
     {
-
-        //Debug.Log("-----");
-        //Debug.Log(other);
-
         if (other.CompareTag("Obstacles"))
         {
             Debug.Log("Trip!!!");
@@ -59,9 +55,6 @@ public class PlayerBot : MonoBehaviour
         Vector3Int cellPosition = tilemap.WorldToCell(transform.position);
 
         TileBase tile = tilemap.GetTile(cellPosition);
-
-        
-
 
         if (tile != null)
         {

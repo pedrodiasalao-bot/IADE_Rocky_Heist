@@ -13,6 +13,10 @@ TagManager:
   - guardlight
   - guard
   - Obstacles
+  - Ghost
+  - Arm
+  - Mask
+  - PlayerLight
   layers:
   - Default
   - TransparentFX

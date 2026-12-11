@@ -2,25 +2,26 @@ using UnityEngine;
 
 public class Ghost : MonoBehaviour
 {
+    [SerializeField] private CheatData cheatData;
     public float speed;
 
-    public float inputX;
-    public float inputY;
+    private float inputX;
+    private float inputY;
 
-    public Rigidbody2D rb;
-
-    public Vector2 screenSize;
+    private Rigidbody2D rb;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-        screenSize = Camera.main.ScreenToWorldPoint(new Vector3(Screen.width, Screen.height));
     }
 
     // Update is called once per frame
     void Update()
     {
+        if (!cheatData.ghostOn)
+            return;
+
         inputX = Input.GetAxisRaw("Horizontal");
         inputY = Input.GetAxisRaw("Vertical");
 

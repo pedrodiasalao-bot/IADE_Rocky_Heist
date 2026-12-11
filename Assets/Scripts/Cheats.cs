@@ -2,103 +2,130 @@ using UnityEngine;
 
 public class Cheats : MonoBehaviour
 {
-    private bool collidersOn = false;
-    private bool darknessOn = true;
-    private bool invisibleOn = true;
-    public bool ghostOn = false;
+    [SerializeField] private CheatData cheatData;
+
 
     private GameObject[] colliders;
     private GameObject darkness;
+    private GameObject mask;
     private GameObject lightCollider;
+    private GameObject ghost;
 
     //SpriteRenderer spriteRenderer;
 
     void Start()
     {
-        colliders = GameObject.FindGameObjectsWithTag("collider"); //find all colliders
-        darkness = GameObject.FindGameObjectWithTag("Darkness"); //find the darkness
-        lightCollider = GameObject.FindGameObjectWithTag("guardlight"); //find the darkness
+        cheatData.ResetCheats();
+        
+        //find all colliders
+        colliders = GameObject.FindGameObjectsWithTag("collider");
 
-        //interactFix.GetComponent<Collider2D>().enabled = false;
+        //find the darkness
+        darkness = GameObject.FindGameObjectWithTag("Darkness");
+        mask = GameObject.FindGameObjectWithTag("Mask");
+        mask.GetComponent<SpriteMask>().enabled = false;
+
+        //find the light
+        lightCollider = GameObject.FindGameObjectWithTag("guardlight");
+
+        //find the light
+        ghost = GameObject.FindGameObjectWithTag("Ghost"); 
     }
 
     void Update()
     {
-        //Turn On The visible Colliders
-        if (Input.GetKeyDown(KeyCode.P))
+        //Cheat Controls
+        if (Input.GetKey(KeyCode.LeftControl) && Input.GetKeyDown(KeyCode.C))
         {
-            ColliderSwitch();
+            cheatData.Switch(ref cheatData.cheatsOn);
         }
-        else if (Input.GetKeyDown(KeyCode.L))
+
+        if (!cheatData.cheatsOn)
+            return;
+
+
+        if (Input.GetKeyDown(KeyCode.P)) //turn on visible colliders
         {
-            DarknessSwitch();
+            cheatData.Switch(ref cheatData.collidersOn);
+            Collider(cheatData.collidersOn);
         }
-        else if (Input.GetKeyDown(KeyCode.O))
+        else if (Input.GetKeyDown(KeyCode.L)) //turn off dark filter
         {
-            InvisibleSwitch();
+            cheatData.Switch(ref cheatData.darknessOn);
+            Darkness(cheatData.darknessOn);
         }
-        else if (Input.GetKeyDown(KeyCode.K))
+        else if (Input.GetKeyDown(KeyCode.O)) //turn on invisible for player
         {
-            Ghost();
+            cheatData.Switch(ref cheatData.invisibleOn);
+            Invisible(cheatData.invisibleOn);
+        }
+        else if (Input.GetKeyDown(KeyCode.K)) //become a ghost
+        {
+            cheatData.Switch(ref cheatData.ghostOn);
+            Ghost(cheatData.ghostOn);
         }
     }
 
-    void ColliderSwitch()
+    void Collider(bool collider)
     {
-        if(collidersOn)
+        if(collider)
         {
             //it is on so turn it off
-            for (int i = 0; i < colliders.Length; i++)
-            {
-                colliders[i].GetComponent<SpriteRenderer>().sortingLayerName = "Hide"; //get the layer and change it
-                collidersOn = false;
-            }
-
-        }
-        else if (!collidersOn)
-        {
-            //it is off so turn it on
             for (int i = 0; i < colliders.Length; i++)
             {
                 colliders[i].GetComponent<SpriteRenderer>().sortingLayerName = "Colliders"; //get the layer and change it
-                collidersOn = true;
+            }
+
+        }
+        else if (!collider)
+        {
+            //it is off so turn it on
+            for (int i = 0; i < colliders.Length; i++)
+            {
+                colliders[i].GetComponent<SpriteRenderer>().sortingLayerName = "Hide"; //get the layer and change it
             }
         }
     }
 
-    void DarknessSwitch()
+    void Darkness(bool dark)
     {
-        if (darknessOn)
+        if (dark)
         {
             //it is on so turn it off
-            darkness.GetComponent<SpriteRenderer>().sortingLayerName = "Hide"; //get the layer and change it
-            darknessOn = false;
+            darkness.GetComponent<SpriteRenderer>().sortingLayerName = "Foreground";
+            mask.GetComponent<SpriteMask>().enabled = false;
 
         }
-        else if (!darknessOn)
+        else if (!dark)
         {
             //it is off so turn it on
-            darkness.GetComponent<SpriteRenderer>().sortingLayerName = "Foreground"; //get the layer and change it
-            darknessOn = true;
+            darkness.GetComponent<SpriteRenderer>().sortingLayerName = "Hide";
+            mask.GetComponent<SpriteMask>().enabled = true;
         }
     }
 
-    void InvisibleSwitch()
+    void Invisible(bool invisible)
     {
-        if (invisibleOn)
+        if (invisible)
         {
             //it is on so turn it off 
-
-
         }
-        else if (!invisibleOn)
+        else if (!invisible)
         {
             //it is off so turn it on
-            
         }
     }
-    void Ghost()
+    void Ghost(bool ghostOn)
     {
-        ghostOn = !ghostOn;
+        if (ghostOn)
+        {
+            //it is on so turn it off 
+            ghost.GetComponent<SpriteRenderer>().sortingLayerName = "Player"; //get the layer and change it
+        }
+        else if (!ghostOn)
+        {
+            //it is off so turn it on
+            ghost.GetComponent<SpriteRenderer>().sortingLayerName = "Hide"; //get the layer and change it
+        }
     }
 }
