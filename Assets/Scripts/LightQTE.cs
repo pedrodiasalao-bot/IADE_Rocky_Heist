@@ -1,157 +1,103 @@
 
 using UnityEngine;
+using UnityEngine.UI;
 
 public class LightQTE : MonoBehaviour
 {
-    public GameObject otherObject;
-
-
-    //Light Out
-    private float time;
+    //light going down
+    private float maxTimer;
+    private float timer;
     private int lightRadious;
 
-    private int[] timers = {5, 10, 15, 20, 25}; //reg
+    private int[] stage = {0, 1, 2, 3, 4};
     private int currentStage;
-
-
-    //QTE
-    private bool canQTE = false;
-    private bool inQTE = false;
-
-
-    public float bodyX;
-    public float bodyY;
-
-    public float distAway = 5;
-
-    private Vector2 mouseWorldPos;
-    private Collider2D hitCollider;
-
     private int amount;
 
+    //QTE
+    public bool canQTE = false;
+    public bool inQTE = false;
     private float timerQTE;
-    public GameObject itemPrefab;
 
-    private GameObject interactFix, hideFix, lightFix, guardFix, objFix;
+    [Header("QTE Panel")]
+    public GameObject PrefabQTE;
+    public RectTransform panelQTE;
 
     void Start()
     {
         //Light Out
-        time = 0;
+        maxTimer = 5;
+        timer = maxTimer;
         lightRadious = 5;
         currentStage = 0;
 
         //QTE
-        timerQTE = 0;
-
-
-        //temp bugfix
-        interactFix = GameObject.FindGameObjectWithTag("Hand"); 
-        hideFix = GameObject.FindGameObjectWithTag("HidingSpots"); 
-        lightFix = GameObject.FindGameObjectWithTag("guardlight"); 
-        guardFix = GameObject.FindGameObjectWithTag("guard"); 
-        objFix = GameObject.FindGameObjectWithTag("Objects");
-
-        bodyY = transform.parent.parent.parent.parent.transform.position.y;
+        timerQTE = 10;
     }
 
     void Update()
     {
-        //Debug.Log(transform.parent.parent.parent.parent.transform.position.x);
-        bodyX = transform.parent.parent.parent.parent.transform.position.x; //find the body
-
-        //start the lights timer
-        if (time < 0)
-        {
-            //in QTE
-        }
-        else
-        {
-            time += Time.deltaTime;
-        }
-        
-        //Debug.Log(time);
-
-        //get mouse positiona and collision
-        mouseWorldPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-        hitCollider = Physics2D.OverlapPoint(mouseWorldPos);
-
-
-        //lower the light based on the range of the timer
-        if (time >= 0 && time <= timers[0]) // r=5
-        {
-            canQTE = false;
-            LightGoingOut(0); //stage 1
-        }
-        else if (time > timers[0] && time <= timers[1])
-        {
-            canQTE = true;
-            LightGoingOut(1); //stage 2
-        } 
-        else if (time > timers[1] && time <= timers[2])
-        {
-            LightGoingOut(2); //stage 3
-        }
-        else if (time >= timers[2] && time <= timers[3])
-        {
-            LightGoingOut(3); //stage 4
-        }
-        else if (time >= timers[3] && time <= timers[4])
-        {
-            LightGoingOut(4); //stage 5
-        }
-        else if (time > timers[4])
-        {
-            LightGoingOut(5); //stage 6
-        }
-
-
         //if lost light and not in the QTE can enter it by right clicking
         if (canQTE && !inQTE && Input.GetMouseButtonDown(1))
         {
-            time = -1;
-            LightQuickTimeEvent(currentStage);
+            QuickTimeEvent();
         }
 
-
-        if (hitCollider != null)
+        // QTE timer
+        if (inQTE)
         {
-            //bugfix.GetComponent<Collider2D>().enabled = false;
-            //Debug.Log(interactFix.GetComponent<Collider2D>().enabled);
-            //Debug.Log(hideFix.GetComponent<Collider2D>().enabled);
-            //Debug.Log(lightFix.GetComponent<Collider2D>().enabled);
-            //Debug.Log(guardFix.GetComponent<Collider2D>().enabled);
-            //Debug.Log(objFix.GetComponent<Collider2D>().enabled);
+            timerQTE -= Time.deltaTime;
 
-            //Debug.Log(hitCollider.GetComponent<Collider2D>().name);
-
-            if (inQTE && hitCollider.GetComponent<Collider2D>().name == "QTE_HitBox(Clone)" && Input.GetMouseButtonDown(0))
+            if (timerQTE <= 0)
             {
-                interactFix.GetComponent<Collider2D>().enabled = false;
-                hideFix.GetComponent<Collider2D>().enabled = false;
-                lightFix.GetComponent<Collider2D>().enabled = false;
-                guardFix.GetComponent<Collider2D>().enabled = false;
-                objFix.GetComponent<Collider2D>().enabled = false;
-                ClickQTE();
+                FailQTE();
             }
         }
+
+        if (!inQTE)
+        {
+            LightOut(); //Start the light going down, everytime the timer hits 0 go up a stage
+        }
     }
 
-    
-    void LightGoingOut(int stage) //Turn the light smaller
+    void LightOut()
     {
-        if (currentStage != stage) return; //if the current stage is not the stage sent go back
-        //transform shape of light
-        transform.localScale = new Vector3(lightRadious-stage, lightRadious-stage, 0);
+        //Timer
+        timer -= Time.deltaTime;
 
-        //next stage
-        currentStage += 1;
+        if(timer <= 0) //every 5 seconds
+        {
+            //increase to next stage
+            currentStage++;
+
+            //if the current stage is higher than there are stages,
+            //Ex: just letting the light go out too long.
+            if (currentStage >= stage.Length)
+                currentStage = stage.Length - 1;
+
+            //Set the timer again 
+            timer = maxTimer;
+        }
+
+        //The light going out
+        transform.localScale = new Vector3(lightRadious - currentStage, lightRadious - currentStage, 1);
+
+        if (currentStage > 0)
+            canQTE = true;
     }
 
-    void LightQuickTimeEvent(int stage) //Enter the QTE
+    void QuickTimeEvent() //Enter the QTE
     {
-        amount = stage; //depending on the stage different amount of hit boxes
         inQTE = true; //in the QTE
+
+        //set the total time for the QTE
+        timerQTE = 10;
+        timerQTE -= Time.deltaTime;
+
+        //set the amount of hitboxes to spawn
+        amount = currentStage + 1;
+
+        //using the canvas 
+        panelQTE.gameObject.SetActive(true);
 
         //spawn the correct amount of items
         for (int i = 0; i < amount; i++)
@@ -162,31 +108,72 @@ public class LightQTE : MonoBehaviour
 
     void SpawnItem()
     {
-        //random posistion for the hit boxes
-        float randomX = Random.Range(bodyX-distAway, bodyX+distAway);
-        float randomY = Random.Range(bodyY-distAway, bodyY+distAway);
-        Vector2 spawnPosition = new Vector2(randomX, randomY);
+        //spawn hit box inside panel
+        GameObject hitBox = Instantiate(PrefabQTE, panelQTE);
 
-        Instantiate(itemPrefab, spawnPosition, Quaternion.identity); //spawn
+        //get position for the hitbox
+        RectTransform rect = hitBox.GetComponent<RectTransform>();
+
+        //find random positions for the QTE hitboxes
+        //calculate the screen and panel
+        float Width = panelQTE.rect.width/2;
+        float Height = panelQTE.rect.height/2;
+        //find the a random point in that range
+        float randomX = Random.Range(-Width, Width);
+        float randomY = Random.Range(-Height, Height);
+        //put in position
+        rect.anchoredPosition = new Vector2(randomX, randomY);
+
+        Debug.Log(gameObject.name + " - " + rect.anchoredPosition);
+        Debug.Log("W - " + Width + "| H - " + Height);
+        Debug.Log("X - " + randomX + "| Y - " + randomY);
+        
+
+        // Button click
+        Button button = hitBox.GetComponent<Button>();
+
+        button.onClick.AddListener(() => ClickQTE(hitBox));
     }
 
-    void ClickQTE()
+    void ClickQTE(GameObject hitbox)
     {
-        Destroy(hitCollider.gameObject);
-        
-        amount -= 1;
+        Destroy(hitbox); // destroy it
 
-        if(amount <= 0)
+        amount--; // reduce amount
+
+        if (amount <= 0) //when all gone
         {
+            // Success
             inQTE = false;
-            time = 0;
+
+            panelQTE.gameObject.SetActive(false);
+
+            timer = maxTimer;
             currentStage = 0;
-            //bugfix.GetComponent<Collider2D>().enabled = true;
-            interactFix.GetComponent<Collider2D>().enabled = true;
-            hideFix.GetComponent<Collider2D>().enabled = true;
-            lightFix.GetComponent<Collider2D>().enabled = true;
-            guardFix.GetComponent<Collider2D>().enabled = true;
-            objFix.GetComponent<Collider2D>().enabled = true;
+            canQTE = false;
+
+            timerQTE = 10;
         }
+    }
+
+    void FailQTE()
+    {
+        //get out of qte
+        inQTE = false;
+        timer = maxTimer;
+        canQTE = false;
+        //reset timer
+        timerQTE = 10;
+
+        //increase darkness
+        currentStage++;
+
+        // Remove all hitboxes by destroying all the children in panel
+        foreach (Transform child in panelQTE)
+        {
+            Destroy(child.gameObject);
+        }
+
+        panelQTE.gameObject.SetActive(false); //deactivate panel
     }
 }

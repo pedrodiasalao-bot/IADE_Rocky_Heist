@@ -3,7 +3,7 @@ using UnityEngine;
 public class Suspicion : MonoBehaviour
 {
     //[SerializeField] private SuspicionData suspicionData;
-    private SuspicionData suspicionData;
+    [SerializeField] private SuspicionData suspicionData;
 
     public bool chase = false;
 
@@ -20,7 +20,7 @@ public class Suspicion : MonoBehaviour
     
     void Update()
     {
-        Debug.Log(gameObject.name + " - Suspicion - " + suspicionData.suspicionMeter);
+        //Debug.Log(gameObject.name + " - Suspicion - " + suspicionData.suspicionMeter);
     }
 
     public void OnTriggerEnter2D(Collider2D other) //checks the collision is happened

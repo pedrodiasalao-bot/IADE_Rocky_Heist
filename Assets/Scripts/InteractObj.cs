@@ -4,9 +4,11 @@ using UnityEngine.UIElements;
 
 public class InteractObj : MonoBehaviour
 {
+    //get gameObject
     private GameObject Body;
     private GameObject Arm;
     private GameObject Light;
+    private LightQTE lightScript;
 
     private Vector3 hidingSpotPosition;
 
@@ -26,8 +28,25 @@ public class InteractObj : MonoBehaviour
         Body = GameObject.FindGameObjectWithTag("Player");
         Arm = GameObject.FindGameObjectWithTag("Arm");
         Light = GameObject.FindGameObjectWithTag("PlayerLight");
+        lightScript = Light.GetComponent<LightQTE>();
 
         bodyY = Body.GetComponent<Rigidbody2D>().position.y; //get the starting y to reset when out of hiding
+    }
+    private void Update()
+    {
+        //when collision is happening and click the mouse this will happen
+        if (triggerLever && Input.GetMouseButtonDown(0))
+        {
+            PullLever();
+        }
+
+        if (triggerHide && Input.GetMouseButtonDown(0))
+        {
+            if (lightScript.inQTE) //if in qte cannot hide
+                return;
+
+            Hide(Body);
+        }
     }
 
 
@@ -63,20 +82,6 @@ public class InteractObj : MonoBehaviour
         }
     }
 
-    private void Update()
-    {
-        //when collision is happening and click the mouse this will happen
-        if (triggerLever && Input.GetMouseButtonDown(0))
-        {
-            PullLever();
-        }
-
-        if (triggerHide && Input.GetMouseButtonDown(0))
-        {
-            Hide(Body);
-        }
-    }
-
     public void PullLever() //pull the lever and this happens
     {
         Debug.Log("Pull the lever, Krunk!");
@@ -84,8 +89,7 @@ public class InteractObj : MonoBehaviour
 
     public void Hide(GameObject Body) //hides the body behind it
     {
-
-        if (!hiding)
+        if (!hiding) //if not hiding then can hide
         {
             Debug.Log("HIDE!!!");
             hiding = true;

@@ -55,8 +55,6 @@ public class GuardAI : MonoBehaviour
 
     void Start()
     {
-        Debug.Log(suspicionData.suspicionMeter); //---------------------------------------------Why?!!!!!
-
         //Set starting state
         currentState = GuardState.Patrol;
 
