@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using UnityEngine.UI;
 
 public class PlayerBot : MonoBehaviour
 {
@@ -28,7 +29,13 @@ public class PlayerBot : MonoBehaviour
     private float _nextJumpTime = 0f;
     private int _stepCounter = 0; // Counts the steps
     private int _targetSteps;
-    private string qtePrompt = ""; // Bootleg makeshift QTE visuals (prototype)
+    // private string qtePrompt = ""; // Bootleg makeshift QTE visuals (prototype) REMOVED
+    
+    public Image qteKeyImage;
+    public Sprite spKeyW;
+    public Sprite spKeyS;
+    public Sprite spKeyA;
+    public Sprite spKeyD;
 
     private Animator _animator;
 
@@ -73,6 +80,11 @@ public class PlayerBot : MonoBehaviour
         _animator = GetComponentInChildren<Animator>();
 
         _targetSteps = Random.Range(5, 11); // 
+        
+        if (qteKeyImage != null)
+        {
+            qteKeyImage.gameObject.SetActive(false);
+        }
     }
 
     // Update is called once per frame
@@ -225,7 +237,7 @@ private IEnumerator QTERoutine()
     for (int i = 0; i < 4; i++) // The 4 QTE key segment order
     {
         KeyCode requiredKey = movementKeys[Random.Range(0, movementKeys.Length)]; // Randomize the sequence of the arrow keys required
-        qtePrompt = "PRESS: " + requiredKey; // Text that appears
+        ShowRandomQTEKey(requiredKey);
 
         float timer = 2.0f; // Adjustable (seconds required to press each key)
         bool correct = false; // Unless completed, then it will turn true
@@ -233,11 +245,11 @@ private IEnumerator QTERoutine()
         while (timer > 0)
         {
             timer -= Time.deltaTime;
-            
-            
+                
             if (Input.GetKeyDown(requiredKey))
             {
-                correct = true; // Self Explanatory
+                correct = true;
+                qteKeyImage.gameObject.SetActive(false); //
                 break;
             }
             else if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.S) ||
@@ -251,33 +263,48 @@ private IEnumerator QTERoutine()
 
         if (!correct) // If the timer runs out or the player pressed the wrong button
         {
-            qtePrompt = "Fell Over"; // Text pop up
+            qteKeyImage.gameObject.SetActive(false);
             if (_animator != null) _animator.Play("ANIM_Fall");
 
             yield return new WaitForSeconds(1.9f); // Timed for the fall animation to end
             
             if (_animator != null) _animator.Play("ANIM_Idle"); // Redundant but just in case stuff breaks
-            qtePrompt = ""; // Resets the text
             isInQTE = false;
             yield break; // Stops the QTE entirely
         }
 
         yield return new WaitForSeconds(0.1f);
     }
+    qteKeyImage.gameObject.SetActive(false);
     if (_animator != null) _animator.Play("ANIM_Idle");
-    qtePrompt = ""; // Resets the text
     isInQTE = false;
     yield break;
 }
 
-void OnGUI() // PROTOTYPE ONLY (just so the player can see the text on screen for now)
+/*void OnGUI() // PROTOTYPE ONLY (just so the player can see the text on screen for now)
 {
     if (!string.IsNullOrEmpty(qtePrompt))
     {
         GUI.skin.label.fontSize = 32;
         GUI.Label(new Rect(Screen.width / 2f - 100, 100, 300, 60), qtePrompt);
     }
+}*/ 
+
+void ShowRandomQTEKey(KeyCode key)
+{
+    if (key == KeyCode.W) qteKeyImage.sprite = spKeyW;
+    else if (key == KeyCode.S) qteKeyImage.sprite = spKeyS;
+    else if (key == KeyCode.A) qteKeyImage.sprite = spKeyA;
+    else if (key == KeyCode.D) qteKeyImage.sprite = spKeyD;
+
+    // Move the UI Image to a random spot (adjust numbers to fit your Canvas size)
+    float randomX = Random.Range(-300f, 300f);
+    float randomY = Random.Range(-150f, 150f);
+    qteKeyImage.rectTransform.anchoredPosition = new Vector2(randomX, randomY);
+
+    qteKeyImage.gameObject.SetActive(true);
 }
+
 }
 
 
