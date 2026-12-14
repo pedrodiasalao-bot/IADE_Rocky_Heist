@@ -1,13 +1,12 @@
-
-using System.Drawing;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class LightQTE : MonoBehaviour
 {
     //light going down
-    private float maxTimer;
-    private float timer;
+    private float maxTimerLight;
+    private float timerLight;
     private int lightRadious;
 
     private int[] stage = {0, 1, 2, 3, 4};
@@ -18,27 +17,28 @@ public class LightQTE : MonoBehaviour
     public bool canQTE = false;
     public bool inQTE = false;
     private float timerQTE;
+    private float maxTimerQTE;
 
     [Header("QTE Panel")]
-    public GameObject PrefabQTE;
-    public Image ImageQTE;
-    public RectTransform panelQTE;
+    public GameObject PrefabQTE; //the hit box prefab
+    public RectTransform panelQTE; //the panel the qte spawn in
 
     void Start()
     {
         //Light Out
-        maxTimer = 5;
-        timer = maxTimer;
+        maxTimerLight = 5;
+        timerLight = maxTimerLight;
         lightRadious = 5;
         currentStage = 0;
 
         //QTE
-        timerQTE = 10;
-        ImageQTE = PrefabQTE.GetComponent<Image>();
+        maxTimerQTE = 10f;
+        timerQTE = maxTimerQTE;
     }
 
     void Update()
     {
+        Debug.Log(timerQTE);
         //if lost light and not in the QTE can enter it by right clicking
         if (canQTE && !inQTE && Input.GetMouseButtonDown(1))
         {
@@ -65,9 +65,9 @@ public class LightQTE : MonoBehaviour
     void LightOut()
     {
         //Timer
-        timer -= Time.deltaTime;
+        timerLight -= Time.deltaTime;
 
-        if(timer <= 0) //every 5 seconds
+        if(timerLight <= 0) //every 5 seconds
         {
             //increase to next stage
             currentStage++;
@@ -78,7 +78,7 @@ public class LightQTE : MonoBehaviour
                 currentStage = stage.Length - 1;
 
             //Set the timer again 
-            timer = maxTimer;
+            timerLight = maxTimerLight;
         }
 
         //The light going out
@@ -105,11 +105,11 @@ public class LightQTE : MonoBehaviour
         //spawn the correct amount of items
         for (int i = 0; i < amount; i++)
         {
-            SpawnItem();
+            SpawnLight();
         }
     }
 
-    void SpawnItem()
+    void SpawnLight()
     {
         //spawn hit box inside panel
         GameObject hitBox = Instantiate(PrefabQTE, panelQTE);
@@ -131,26 +131,54 @@ public class LightQTE : MonoBehaviour
         Button button = hitBox.GetComponent<Button>();
 
         button.onClick.AddListener(() => ClickQTE(hitBox));
+        StartCoroutine(HitBoxTimer(hitBox));
+    }
+
+    IEnumerator HitBoxTimer(GameObject hitBox)
+    {
+        CanvasGroup canvasGroup = hitBox.GetComponent<CanvasGroup>();
+
+        if (canvasGroup == null)
+            canvasGroup = hitBox.AddComponent<CanvasGroup>();
+
+        // Check if hitbox still exists
+        if (hitBox == null)
+            yield break;
+
+        float elapsedTime = 0f;
+
+        // Fade over the next 5 seconds
+        while (elapsedTime < maxTimerQTE)
+        {
+            elapsedTime += Time.deltaTime;
+
+            canvasGroup.alpha = Mathf.Lerp(1f, 0f, elapsedTime / maxTimerQTE);
+
+            yield return null;
+        }
+
+        canvasGroup.alpha = 0f;
     }
 
     void ClickQTE(GameObject hitbox)
     {
-        Destroy(hitbox); // destroy it
+        Destroy(hitbox); //destroy it
 
-        amount--; // reduce amount
+        amount--; //reduce amount
 
         if (amount <= 0) //when all gone
         {
-            // Success
+            //success
+            panelQTE.gameObject.SetActive(false); //deactivate panel
+
+            canQTE = false;
             inQTE = false;
 
-            panelQTE.gameObject.SetActive(false);
-
-            timer = maxTimer;
-            currentStage = 0;
-            canQTE = false;
-
-            timerQTE = 10;
+            currentStage = 0; //get all the lightt back
+            
+            //reset timers
+            timerLight = maxTimerLight;
+            timerQTE = maxTimerQTE;
         }
     }
 
@@ -158,10 +186,10 @@ public class LightQTE : MonoBehaviour
     {
         //get out of qte
         inQTE = false;
-        timer = maxTimer;
+        timerLight = maxTimerLight;
         canQTE = false;
         //reset timer
-        timerQTE = 10;
+        timerQTE = maxTimerQTE;
 
         //increase darkness
         currentStage++;

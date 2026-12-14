@@ -57,6 +57,12 @@ TagManager:
   - name: Hide
     uniqueID: 1086443407
     locked: 0
+  - name: night
+    uniqueID: 286502497
+    locked: 0
+  - name: servants
+    uniqueID: 3400873933
+    locked: 0
   - name: Background
     uniqueID: 2154149651
     locked: 0
