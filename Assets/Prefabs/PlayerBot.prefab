@@ -248,7 +248,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1958532492879256057}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -7.16, y: -1, z: 0}
   m_LocalScale: {x: 1.25, y: 1.25, z: 1.25}
   m_ConstrainProportionsScale: 1
@@ -340,6 +340,11 @@ MonoBehaviour:
   isJumping: 0
   isLeaning: 0
   isInQTE: 0
+  qteKeyImage: {fileID: 0}
+  spKeyW: {fileID: -2967793706680448037, guid: 246f29646fceffa40a230e2795897441, type: 3}
+  spKeyS: {fileID: 8449873353478400309, guid: c2cf342c57a501d44b78c4f645b7f10b, type: 3}
+  spKeyA: {fileID: 1042820652584090696, guid: e847c28ab885e914f96b223d092d9781, type: 3}
+  spKeyD: {fileID: -6181387188231719064, guid: 8787f686d019154418498353bacc89c2, type: 3}
   interact: {fileID: 3805494715948923191}
 --- !u!50 &6741944712830544168
 Rigidbody2D:
@@ -402,7 +407,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: -0.020054638, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -412,7 +417,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2.42, y: 5.05}
+  m_Size: {x: 1.4573559, y: 5.05}
   m_EdgeRadius: 0
 --- !u!95 &6502383785368459360
 Animator:
@@ -650,7 +655,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f828f535b98b65e4e8891c5bba3ff864, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LightQTE
-  PrefabQTE: {fileID: 0}
+  canQTE: 0
+  inQTE: 0
+  PrefabQTE: {fileID: 6933590246395994475, guid: 592b66e4dc6821645a84254a78a806d2, type: 3}
+  ImageQTE: {fileID: 0}
   panelQTE: {fileID: 0}
 --- !u!1 &4590599891596430139
 GameObject:

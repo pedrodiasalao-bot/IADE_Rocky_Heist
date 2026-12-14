@@ -1,4 +1,5 @@
 
+using System.Drawing;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -20,6 +21,7 @@ public class LightQTE : MonoBehaviour
 
     [Header("QTE Panel")]
     public GameObject PrefabQTE;
+    public Image ImageQTE;
     public RectTransform panelQTE;
 
     void Start()
@@ -32,6 +34,7 @@ public class LightQTE : MonoBehaviour
 
         //QTE
         timerQTE = 10;
+        ImageQTE = PrefabQTE.GetComponent<Image>();
     }
 
     void Update()
@@ -122,12 +125,7 @@ public class LightQTE : MonoBehaviour
         float randomX = Random.Range(-Width, Width);
         float randomY = Random.Range(-Height, Height);
         //put in position
-        rect.anchoredPosition = new Vector2(randomX, randomY);
-
-        Debug.Log(gameObject.name + " - " + rect.anchoredPosition);
-        Debug.Log("W - " + Width + "| H - " + Height);
-        Debug.Log("X - " + randomX + "| Y - " + randomY);
-        
+        rect.anchoredPosition = new Vector2(randomX, randomY);        
 
         // Button click
         Button button = hitBox.GetComponent<Button>();

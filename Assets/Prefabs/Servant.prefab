@@ -79,8 +79,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -894093363
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_MaskInteraction: 1
   m_Sprite: {fileID: -8700074895604662992, guid: 954301285e8bb53408ff8955cdb3a342, type: 3}
@@ -157,7 +157,7 @@ MonoBehaviour:
   downOptionText: {fileID: 0}
   leftOptionText: {fileID: 0}
   rightOptionText: {fileID: 0}
-  servantQuestion: Halt! Who goes there?
+  servantQuestion: Who goes there?
   correctAnswer: Just a tall nobleman.
   wrongAnswer1: Mind your business.
   wrongAnswer2: Better you not know.

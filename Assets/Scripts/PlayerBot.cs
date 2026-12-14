@@ -42,6 +42,9 @@ public class PlayerBot : MonoBehaviour
     //Check if player is hiding
     public InteractObj interact;
 
+    //get arm
+    private GameObject Arm;
+
 
 
     //temporary
@@ -86,12 +89,15 @@ public class PlayerBot : MonoBehaviour
         {
             qteKeyImage.gameObject.SetActive(false);
         }
+
+
+        //Arm
+        Arm = GameObject.FindGameObjectWithTag("Arm");
     }
 
     // Update is called once per frame
     void Update()
     {
-        //Debug.Log(interact);
         if (interact.hiding) return; // if hiding can't move
         if (isJumping || isInQTE) return; // Does not allow the character to move if the player is jumping.
         if (isLeaning)
@@ -267,10 +273,15 @@ private IEnumerator QTERoutine()
             qteKeyImage.gameObject.SetActive(false);
             if (_animator != null) _animator.Play("ANIM_Fall");
 
+            Arm.SetActive(false);
+
             yield return new WaitForSeconds(1.9f); // Timed for the fall animation to end
             
             if (_animator != null) _animator.Play("ANIM_Idle"); // Redundant but just in case stuff breaks
             isInQTE = false;
+
+            Arm.SetActive(true);
+
             yield break; // Stops the QTE entirely
         }
 
@@ -311,12 +322,16 @@ private IEnumerator TripRoutine()
     isInQTE = true; // Locks movement while falling 
     if (_animator != null) _animator.Play("ANIM_Fall");
 
+    Arm.SetActive(false);
+
     yield return new WaitForSeconds(1.9f);
 
     Debug.Log("Trip!!!");
     if (_animator != null) _animator.Play("ANIM_Idle");
     isInQTE = false;
-}
+
+    Arm.SetActive(true);
+    }
 
 }
 

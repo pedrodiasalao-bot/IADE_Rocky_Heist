@@ -17,10 +17,9 @@ public class Suspicion : MonoBehaviour
     {
         suspicionData.ResetSuspision();
     }
-    
     void Update()
     {
-        //Debug.Log(gameObject.name + " - Suspicion - " + suspicionData.suspicionMeter);
+        //Debug.Log(suspicionData.suspicionMeter);
     }
 
     public void OnTriggerEnter2D(Collider2D other) //checks the collision is happened

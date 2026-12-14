@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GuardAI : MonoBehaviour
 {
@@ -52,7 +53,6 @@ public class GuardAI : MonoBehaviour
 
     //-----------------------------------------------//
 
-
     void Start()
     {
         //Set starting state
@@ -84,6 +84,7 @@ public class GuardAI : MonoBehaviour
             case GuardState.Chase:
                 Chase();
                 break;
+
             case GuardState.Recover:
                 Recover();
                 break;
@@ -95,11 +96,11 @@ public class GuardAI : MonoBehaviour
 
         if (directionX > 0.01f)
         {
-            scale.x = -Mathf.Abs(scale.x);  // Always positive (Right)
+            scale.x = -Mathf.Abs(scale.x);  //Right
         }
         else if (directionX < -0.01f)
         {
-            scale.x = Mathf.Abs(scale.x);  // Always positive (Left)
+            scale.x = Mathf.Abs(scale.x);  //Left
         }
 
         transform.localScale = scale;
@@ -117,7 +118,6 @@ public class GuardAI : MonoBehaviour
     void SwitchPatrolTarget(Vector2 newTarget)
     {
         patrolTarget = newTarget;
-        //transform.Rotate(0f, 180f, 0f);
     }
 
     void Patrol(int speed)
@@ -173,19 +173,19 @@ public class GuardAI : MonoBehaviour
         }
     }
 
-    void Catch()
-    {
-        Debug.Log("Caught you!");
-    }
+    //void Catch()
+    //{
+    //    Debug.Log("Caught you!");
+    //    SceneManager.LoadScene("Project");
+    //}
 
-    public void OnTriggerEnter2D(Collider2D other) //checks the collision is happened
-    {
-        //Debug.Log("-----------HELLO-----------");
-        if (other.CompareTag("Player")) //Guards light found player
-        {
-            //if (interact.hiding) return; // if hiding can't see
-            Catch();
-
-        }
-    }
+    //public void OnTriggerEnter2D(Collider2D other) //checks the collision is happened
+    //{
+    //    //Debug.Log("-----------HELLO-----------");
+    //    if (other.CompareTag("Player")) //Guards light found player
+    //    {
+    //        //if (interact.hiding) return; // if hiding can't see
+    //        Catch();
+    //    }
+    //}
 }
