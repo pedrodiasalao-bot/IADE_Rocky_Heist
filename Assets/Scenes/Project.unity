@@ -2936,7 +2936,7 @@ PrefabInstance:
       objectReference: {fileID: 1575976186}
     - target: {fileID: 1823422709305923672, guid: 050afabdac2f0a346ba8896f3376907c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.9
+      value: -30.9
       objectReference: {fileID: 0}
     - target: {fileID: 1823422709305923672, guid: 050afabdac2f0a346ba8896f3376907c, type: 3}
       propertyPath: m_LocalPosition.y
@@ -2993,6 +2993,7 @@ GameObject:
   m_Component:
   - component: {fileID: 763579374}
   - component: {fileID: 763579375}
+  - component: {fileID: 763579376}
   m_Layer: 0
   m_Name: night (3)
   m_TagString: Untagged
@@ -3011,7 +3012,7 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 53.6, y: 3.1427999, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1421259361}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -3074,6 +3075,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &763579376
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 763579373}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ab01c732e109874683f7520547666a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParallaxBackground
+  parallaxEffect: 0
 --- !u!1 &827057614
 GameObject:
   m_ObjectHideFlags: 0
@@ -4753,6 +4767,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1386204495}
   - component: {fileID: 1386204494}
+  - component: {fileID: 1386204496}
   m_Layer: 0
   m_Name: night
   m_TagString: Untagged
@@ -4830,10 +4845,23 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -0.8793297, y: 3.1427999, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1421259361}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1386204496
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1386204493}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ab01c732e109874683f7520547666a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParallaxBackground
+  parallaxEffect: 0
 --- !u!1 &1417265787
 GameObject:
   m_ObjectHideFlags: 0
@@ -5573,6 +5601,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1756999472}
   - component: {fileID: 1756999473}
+  - component: {fileID: 1756999474}
   m_Layer: 0
   m_Name: night (1)
   m_TagString: Untagged
@@ -5591,7 +5620,7 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 17.1, y: 3.1427999, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1421259361}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -5654,6 +5683,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1756999474
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1756999471}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ab01c732e109874683f7520547666a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParallaxBackground
+  parallaxEffect: 0
 --- !u!1 &1811683667
 GameObject:
   m_ObjectHideFlags: 0
@@ -5733,7 +5775,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -229, y: -1}
+  m_AnchoredPosition: {x: -169, y: -1}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1868676795
@@ -6126,6 +6168,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2078866300}
   - component: {fileID: 2078866301}
+  - component: {fileID: 2078866302}
   m_Layer: 0
   m_Name: night (4)
   m_TagString: Untagged
@@ -6144,7 +6187,7 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 70.36, y: 3.1427999, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1421259361}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -6207,6 +6250,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &2078866302
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2078866299}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ab01c732e109874683f7520547666a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParallaxBackground
+  parallaxEffect: 0
 --- !u!1 &2144712271
 GameObject:
   m_ObjectHideFlags: 0
@@ -6217,6 +6273,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2144712272}
   - component: {fileID: 2144712273}
+  - component: {fileID: 2144712274}
   m_Layer: 0
   m_Name: night (2)
   m_TagString: Untagged
@@ -6235,7 +6292,7 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 36, y: 3.1427999, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1421259361}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -6298,6 +6355,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &2144712274
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2144712271}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ab01c732e109874683f7520547666a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParallaxBackground
+  parallaxEffect: 0
 --- !u!1001 &1624507090001551558
 PrefabInstance:
   m_ObjectHideFlags: 0

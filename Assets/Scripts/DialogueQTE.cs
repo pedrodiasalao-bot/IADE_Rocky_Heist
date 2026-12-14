@@ -21,6 +21,8 @@ public class DialogueQTE : MonoBehaviour
     public float timeLimit = 3f;
 
     private bool _alreadyTriggered = false;
+    private bool _shouldFlee = false; 
+    private Transform _playerTransform;
 
     void Start()
     {
@@ -29,6 +31,30 @@ public class DialogueQTE : MonoBehaviour
         {
             dialoguePanel.SetActive(false);
         }
+    }
+    
+    void Update()
+    {
+        // first priority
+        if (BranchFlee()) return;
+
+        // alternative priority
+        BranchIdle();
+    }
+    
+    bool BranchFlee() 
+    {
+        if (!_shouldFlee || _playerTransform == null) return false; // Condition failed
+
+        float fleeDir = Mathf.Sign(transform.position.x - _playerTransform.position.x);
+        transform.position += Vector3.right * fleeDir * 5f * Time.deltaTime;
+        return true; // Action running
+    }
+
+    bool BranchIdle() 
+    {
+        // Servant stays idle watching the window
+        return true;
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -46,10 +72,13 @@ public class DialogueQTE : MonoBehaviour
             }
         }
     }
+    
+    
 
     private IEnumerator StartDialogueQTE(PlayerBot player)
     {
         player.isInQTE = true; // So the player can't move
+        _playerTransform = player.transform;
         
         // To randomize the answers
         string[] answers = { correctAnswer, wrongAnswer1, wrongAnswer2, wrongAnswer3 };
@@ -106,13 +135,15 @@ public class DialogueQTE : MonoBehaviour
 
         if (!passed)
         {
-
             Animator anim = player.GetComponentInChildren<Animator>();
             if (anim != null) anim.Play("ANIM_Fall");
 
-            yield return new WaitForSeconds(1.9f);
+            _shouldFlee = true; 
+            yield return new WaitForSeconds(1.9f); 
+            _shouldFlee = false; 
 
             if (anim != null) anim.Play("ANIM_Idle");
+            gameObject.SetActive(false); // Servant disappears after fleeing
         }
 
 
