@@ -49,6 +49,7 @@ public class PlayerBot : MonoBehaviour
     {
         if (other.CompareTag("Obstacles"))
         {
+            StartCoroutine(TripRoutine());
             Debug.Log("Trip!!!");
         }
 
@@ -303,6 +304,18 @@ void ShowRandomQTEKey(KeyCode key)
     qteKeyImage.rectTransform.anchoredPosition = new Vector2(randomX, randomY);
 
     qteKeyImage.gameObject.SetActive(true);
+}
+
+private IEnumerator TripRoutine()
+{
+    isInQTE = true; // Locks movement while falling 
+    if (_animator != null) _animator.Play("ANIM_Fall");
+
+    yield return new WaitForSeconds(1.9f);
+
+    Debug.Log("Trip!!!");
+    if (_animator != null) _animator.Play("ANIM_Idle");
+    isInQTE = false;
 }
 
 }

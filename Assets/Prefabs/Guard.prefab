@@ -200,9 +200,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   suspicionData: {fileID: 11400000, guid: 2f9a5a57b9e349d4e811a6e7d9cb0a88, type: 2}
-  speedReg: 3
-  speedHigh: 5
-  speedChase: 6
+  speedReg: 1
+  speedHigh: 2
+  speedChase: 3
   pathDist: 15
   Player: {fileID: 0}
   chase: 0
