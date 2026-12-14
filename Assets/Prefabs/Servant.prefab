@@ -159,7 +159,7 @@ MonoBehaviour:
   rightOptionText: {fileID: 0}
   servantQuestion: Halt! Who goes there?
   correctAnswer: Just a tall nobleman.
-  wrongAnswer1: Nobody, keep walking.
-  wrongAnswer2: I'm the new plumbing inspector.
-  wrongAnswer3: '*Aggressive goblin noises*'
+  wrongAnswer1: Mind your business.
+  wrongAnswer2: Better you not know.
+  wrongAnswer3: Not telling!
   timeLimit: 5

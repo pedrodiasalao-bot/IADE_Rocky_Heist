@@ -13,8 +13,8 @@ public class DialogueQTE : MonoBehaviour
     
     public string servantQuestion = "Halt! Who goes there?";
     public string correctAnswer = "Just a tall nobleman.";
-    public string wrongAnswer1 = "Nobody, keep walking.";
-    public string wrongAnswer2 = "I'm the new plumbing inspector.";
+    public string wrongAnswer1 = "Mind your business.";
+    public string wrongAnswer2 = "Better you not know.";
     public string wrongAnswer3 = "*Aggressive goblin noises*";
     
 
