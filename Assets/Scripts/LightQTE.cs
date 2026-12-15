@@ -38,8 +38,7 @@ public class LightQTE : MonoBehaviour
 
     void Update()
     {
-        Debug.Log(timerQTE);
-        //if lost light and not in the QTE can enter it by right clicking
+         //if lost light and not in the QTE can enter it by right clicking
         if (canQTE && !inQTE && Input.GetMouseButtonDown(1))
         {
             QuickTimeEvent();

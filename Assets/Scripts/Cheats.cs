@@ -8,7 +8,7 @@ public class Cheats : MonoBehaviour
     private GameObject[] colliders;
     private GameObject darkness;
     private GameObject mask;
-    private GameObject lightCollider;
+    private GameObject player;
     private GameObject ghost;
 
     //SpriteRenderer spriteRenderer;
@@ -25,8 +25,8 @@ public class Cheats : MonoBehaviour
         mask = GameObject.FindGameObjectWithTag("Mask");
         mask.GetComponent<SpriteMask>().enabled = false;
 
-        //find the light
-        lightCollider = GameObject.FindGameObjectWithTag("guardlight");
+        //find the player
+        player = GameObject.FindGameObjectWithTag("Player");
 
         //find the light
         ghost = GameObject.FindGameObjectWithTag("Ghost"); 
@@ -70,7 +70,7 @@ public class Cheats : MonoBehaviour
     {
         if(collider)
         {
-            //it is on so turn it off
+            //on
             for (int i = 0; i < colliders.Length; i++)
             {
                 colliders[i].GetComponent<SpriteRenderer>().sortingLayerName = "Colliders"; //get the layer and change it
@@ -79,7 +79,7 @@ public class Cheats : MonoBehaviour
         }
         else if (!collider)
         {
-            //it is off so turn it on
+            //off
             for (int i = 0; i < colliders.Length; i++)
             {
                 colliders[i].GetComponent<SpriteRenderer>().sortingLayerName = "Hide"; //get the layer and change it
@@ -91,14 +91,14 @@ public class Cheats : MonoBehaviour
     {
         if (dark)
         {
-            //it is on so turn it off
+            //on
             darkness.GetComponent<SpriteRenderer>().sortingLayerName = "Foreground";
             mask.GetComponent<SpriteMask>().enabled = false;
 
         }
         else if (!dark)
         {
-            //it is off so turn it on
+            //off
             darkness.GetComponent<SpriteRenderer>().sortingLayerName = "Hide";
             mask.GetComponent<SpriteMask>().enabled = true;
         }
@@ -108,23 +108,25 @@ public class Cheats : MonoBehaviour
     {
         if (invisible)
         {
-            //it is on so turn it off 
+            //on
+            player.GetComponent<BoxCollider2D>().enabled = false;
         }
         else if (!invisible)
         {
-            //it is off so turn it on
+            //off
+            player.GetComponent<BoxCollider2D>().enabled = true;
         }
     }
     void Ghost(bool ghostOn)
     {
         if (ghostOn)
         {
-            //it is on so turn it off 
+            //on 
             ghost.GetComponent<SpriteRenderer>().sortingLayerName = "Player"; //get the layer and change it
         }
         else if (!ghostOn)
         {
-            //it is off so turn it on
+            //off
             ghost.GetComponent<SpriteRenderer>().sortingLayerName = "Hide"; //get the layer and change it
         }
     }
