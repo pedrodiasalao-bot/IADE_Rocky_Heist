@@ -45,12 +45,14 @@ public class PlayerBot : MonoBehaviour
     //get arm
     private GameObject Arm;
 
+    public Transform startWall; // instantiating the invisible wall, otherwise he'll pass through it
+
 
 
     //temporary
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Obstacles"))
+        if (other.CompareTag("Obstacles") && !isInQTE)
         {
             StartCoroutine(TripRoutine());
             Debug.Log("Trip!!!");
@@ -98,6 +100,7 @@ public class PlayerBot : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (Time.timeScale == 0f) return;
         if (interact.hiding) return; // if hiding can't move
         if (isJumping || isInQTE) return; // Does not allow the character to move if the player is jumping.
         if (isLeaning)
@@ -163,14 +166,23 @@ public class PlayerBot : MonoBehaviour
 
     void TakeStep()
     {
-        rb.position += new Vector2(direction * stepDistance, 0f); // Moves the player in the DIRECTION by STEPDISTANCE amount
-        _nextStepTime = Time.time + stepCooldown; // Charges up the next step timer
-        _stepCounter++; // Adds one step to the counter
+        Vector2 newPos = rb.position + new Vector2(direction * stepDistance, 0f); 
+        AudioManager.instance.PlayStep();
 
-        if (_stepCounter >= _targetSteps) // if the step counter reached the random number required
+        if (startWall != null && newPos.x < startWall.position.x) 
+        {
+            newPos.x = startWall.position.x; 
+        }
+
+        rb.position = newPos; 
+        _nextStepTime = Time.time + stepCooldown;
+        _stepCounter++;
+
+        if (_stepCounter >= _targetSteps)
         {
             isLeaning = true;
             _animator.SetTrigger("Lean");
+            AudioManager.instance.PlaySFX(AudioManager.instance.sweatClip);
         }
     }
 
@@ -196,6 +208,7 @@ public class PlayerBot : MonoBehaviour
     private IEnumerator JumpRoutine()
     {
         isJumping = true;
+        
 
         if (_animator != null)
         {
@@ -203,10 +216,15 @@ public class PlayerBot : MonoBehaviour
         }
         
         yield return new WaitForSeconds(jumpCharge); // Waits for the charge animation to be done before jumping
-
+        AudioManager.instance.PlaySFX(AudioManager.instance.jumpClip);
         Vector2 startPos = rb.position; // Starts where the model is at
         Vector2 targetPos = startPos + new Vector2(direction * jumpDistance, 0f); // Target location is the start position + the jump in the current direction (negative or positive)
 
+        if (startWall != null && targetPos.x < startWall.position.x) 
+        {
+            targetPos.x = startWall.position.x;
+        }
+        
         float elapsedTime = 0f;
         
         // NOTE: Used AI to help with math and vectors
@@ -221,11 +239,12 @@ public class PlayerBot : MonoBehaviour
             float arcOffset = 4f * jumpHeight * t * (1f - t);
             float currentY = Mathf.Lerp(startPos.y, targetPos.y, t) + arcOffset;
             
-            rb.position = new Vector2(currentX, currentY);
+            rb.MovePosition(new Vector2(currentX, currentY));
             yield return null;
         }
 
-        rb.position = targetPos; // Sets the player model to where it landed
+        rb.MovePosition(targetPos);
+        AudioManager.instance.PlaySFX(AudioManager.instance.landClip);
         yield return StartCoroutine(QTERoutine());
 
         _nextJumpTime = Time.time + jumpCooldown;
@@ -255,6 +274,7 @@ private IEnumerator QTERoutine()
                 
             if (Input.GetKeyDown(requiredKey))
             {
+                AudioManager.instance.PlayStep();
                 correct = true;
                 qteKeyImage.gameObject.SetActive(false); //
                 break;
@@ -274,6 +294,7 @@ private IEnumerator QTERoutine()
             if (_animator != null) _animator.Play("ANIM_Fall");
             
             suspicionData.TripSuspicion();
+            if (GoblinBanter.instance != null) GoblinBanter.instance.SayTrip();
 
             Arm.SetActive(false);
 
@@ -289,6 +310,8 @@ private IEnumerator QTERoutine()
 
         yield return new WaitForSeconds(0.1f);
     }
+    
+    if (GoblinBanter.instance != null) GoblinBanter.instance.SayJumpPass();
     qteKeyImage.gameObject.SetActive(false);
     if (_animator != null) _animator.Play("ANIM_Idle");
     isInQTE = false;
@@ -325,6 +348,7 @@ private IEnumerator TripRoutine()
     if (_animator != null) _animator.Play("ANIM_Fall");
 
     suspicionData.TripSuspicion();
+    if (GoblinBanter.instance != null) GoblinBanter.instance.SayTrip();
 
     Arm.SetActive(false);
 

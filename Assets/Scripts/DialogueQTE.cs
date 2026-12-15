@@ -131,6 +131,15 @@ public class DialogueQTE : MonoBehaviour
 
         // Hide the UI box
         dialoguePanel.SetActive(false);
+        
+        if (passed && GoblinBanter.instance != null) 
+        {
+            GoblinBanter.instance.SayDialoguePass();
+        }
+        else if (!passed && GoblinBanter.instance != null) 
+        {
+            GoblinBanter.instance.SayDialogueFail();
+        }
 
 
         if (!passed)

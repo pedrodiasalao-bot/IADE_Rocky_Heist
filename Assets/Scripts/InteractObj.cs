@@ -9,6 +9,7 @@ public class InteractObj : MonoBehaviour
     private GameObject Arm;
     private GameObject Light;
     private LightQTE lightScript;
+    private PlayerBot playerBot;
 
     private Vector3 hidingSpotPosition;
 
@@ -29,6 +30,7 @@ public class InteractObj : MonoBehaviour
         Arm = GameObject.FindGameObjectWithTag("Arm");
         Light = GameObject.FindGameObjectWithTag("PlayerLight");
         lightScript = Light.GetComponent<LightQTE>();
+        playerBot = Body.GetComponent<PlayerBot>();
 
         bodyY = Body.GetComponent<Rigidbody2D>().position.y; //get the starting y to reset when out of hiding
     }
@@ -42,7 +44,7 @@ public class InteractObj : MonoBehaviour
 
         if (triggerHide && Input.GetMouseButtonDown(0))
         {
-            if (lightScript.inQTE) //if in qte cannot hide
+            if (lightScript.inQTE|| playerBot.isJumping || playerBot.isLeaning) //if in qte cannot hide
                 return;
 
             Hide(Body);

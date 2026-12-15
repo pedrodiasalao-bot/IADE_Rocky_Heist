@@ -161,6 +161,7 @@ public class LightQTE : MonoBehaviour
 
     void ClickQTE(GameObject hitbox)
     {
+        AudioManager.instance.PlaySFX(AudioManager.instance.qteHitClip);
         Destroy(hitbox); //destroy it
 
         amount--; //reduce amount

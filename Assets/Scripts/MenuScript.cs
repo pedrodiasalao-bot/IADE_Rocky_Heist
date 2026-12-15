@@ -1,29 +1,44 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class MenuScript : MonoBehaviour
 {
     public RectTransform panelMenu;
     public bool menuOn = false;
+    public string mainMenuScene = "StartMenu";
+    
+    private void Start()
+    {
+        Resume();
+    }
+    
     private void Update()
     {
-        if (Input.GetKey(KeyCode.Escape))
-        {
-            OpenMenu(menuOn);
-        }
+        if (Input.GetKeyDown(KeyCode.Escape)) 
+            if (menuOn) Resume();
+            else Pause();
+    }
+    
+    public void Pause()
+    {
+        menuOn = true;
+        Time.timeScale = 0f;
+        panelMenu.gameObject.SetActive(true);
+    }
+    public void Resume()
+    {
+        menuOn = false;
+        Time.timeScale = 1f;
+        panelMenu.gameObject.SetActive(false);
     }
 
-    void OpenMenu(bool open)
+    public void QuitToMenu() 
     {
-        open = !open;
-        if (open)
-        {
-            Time.timeScale = 0f; //stops time
-        }
-        else
-        {
-            Time.timeScale = 1f; //continues time
-        }
-            
-        panelMenu.gameObject.SetActive(open);
+        Time.timeScale = 1f; // Unfreezes the game before leaving
+        SceneManager.LoadScene(mainMenuScene);
     }
-}
+    
+    }
+
+
+
