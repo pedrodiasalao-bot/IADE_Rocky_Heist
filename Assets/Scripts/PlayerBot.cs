@@ -8,8 +8,8 @@ public class PlayerBot : MonoBehaviour
 
     public Rigidbody2D rb;
     public Vector2 screenSize;
-    
-    
+
+    public SuspicionData suspicionData;
     public float stepDistance = 0.5f; // How far the player steps everytime they press a key
     public float direction = 1f; // What direction they're facing (switch with S), 1 = FORWARDS || -1 = BACKWARDS
     public float stepCooldown = 0.5f; // Cooldown in-between steps
@@ -272,6 +272,8 @@ private IEnumerator QTERoutine()
         {
             qteKeyImage.gameObject.SetActive(false);
             if (_animator != null) _animator.Play("ANIM_Fall");
+            
+            suspicionData.TripSuspicion();
 
             Arm.SetActive(false);
 
@@ -321,6 +323,8 @@ private IEnumerator TripRoutine()
 {
     isInQTE = true; // Locks movement while falling 
     if (_animator != null) _animator.Play("ANIM_Fall");
+
+    suspicionData.TripSuspicion();
 
     Arm.SetActive(false);
 
