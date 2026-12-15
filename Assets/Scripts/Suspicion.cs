@@ -9,17 +9,18 @@ public class Suspicion : MonoBehaviour
 
     public InteractObj interact;
 
-    private void Awake()
+    /*private void Awake()
     {
         suspicionData = Instantiate(suspicionData);
-    }
+    }*/ 
+    
     private void Start()
     {
         suspicionData.ResetSuspision();
     }
     void Update()
     {
-        //Debug.Log(suspicionData.suspicionMeter);
+        Debug.Log(suspicionData.suspicionMeter);
     }
 
     public void OnTriggerEnter2D(Collider2D other) //checks the collision is happened

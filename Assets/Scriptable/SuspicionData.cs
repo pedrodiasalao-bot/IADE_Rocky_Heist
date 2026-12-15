@@ -10,6 +10,12 @@ public class SuspicionData : ScriptableObject
     {
         suspicionMeter = suspicionMeter + 0.1;
     }
+
+    public void TripSuspicion()
+    {
+        suspicionMeter = suspicionMeter + 10;
+    }
+    
     public void ResetSuspision()
     {
         suspicionMeter = 0;
